@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Spider-Man - Peter Parker</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #b30000, #ff1a1a);
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 0 15px red;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* CARDURI */
+.box {
+    background: #1e1e1e;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255,0,0,0.3);
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px red;
+}
+
+h2 {
+    color: #ff3333;
+}
+
+/* BUTON */
+button {
+    padding: 12px 20px;
+    background: linear-gradient(to right, #b30000, #ff1a1a);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: green;
+}
+
+#rezultat {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #00ffcc;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>🕷️ Spider-Man</h1>
+    <p>Povestea lui Peter Parker</p>
+</header>
+
+<div class="container">
+
+<div class="box">
+<h2>📖 Cine este Peter Parker?</h2>
+<p>Peter Parker este identitatea secretă a lui Spider-Man, un supererou din universul Marvel.</p>
+<p>Este un adolescent inteligent din New York care încearcă să ducă o viață normală, dar în același timp luptă împotriva criminalității.</p>
+</div>
+
+<div class="box">
+<h2>🕷️ Originea</h2>
+<p>Peter a fost mușcat de un păianjen radioactiv în timpul unei excursii.</p>
+<p>După acest eveniment, a dobândit puteri speciale asemănătoare unui păianjen.</p>
+</div>
+
+<div class="box">
+<h2>💪 Puterile lui Spider-Man</h2>
+<ul>
+<li>Forță supraomenească</li>
+<li>Reflexe foarte rapide</li>
+<li>Capacitatea de a se cățăra pe pereți</li>
+<li>Simțul păianjenului care detectează pericolul</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>🧪 Inteligența</h2>
+<p>Peter este foarte inteligent și pasionat de știință.</p>
+<p>El și-a creat singur lansatoarele de pânză și costumul.</p>
+</div>
+
+<div class="box">
+<h2>👨‍👩‍👦 Viața personală</h2>
+<p>A fost crescut de Unchiul Ben și Mătușa May.</p>
+<p>Are probleme obișnuite: bani, școală și relații.</p>
+</div>
+
+<div class="box">
+<h2>⚖️ Lecția importantă</h2>
+<p><b>"Cu o mare putere vine și o mare responsabilitate."</b></p>
+</div>
+
+<div class="box">
+<h2>🦹 Dușmani</h2>
+<ul>
+<li>Green Goblin</li>
+<li>Doctor Octopus</li>
+<li>Venom</li>
+<li>Sandman</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>🎬 Apariții</h2>
+<p>Spider-Man apare în filme, jocuri video și benzi desenate.</p>
+<p>Este unul dintre cei mai populari supereroi din lume.</p>
+</div>
+
+<div class="box">
+<h2>📝 Quiz</h2>
+
+<form id="quiz">
+
+<p>1. Cine este Peter Parker?</p>
+<input type="radio" name="q1" value="1"> Spider-Man<br>
+<input type="radio" name="q1" value="0"> Profesor<br>
+
+<p>2. Cum a obținut puterile?</p>
+<input type="radio" name="q2" value="1"> Mușcat de păianjen<br>
+<input type="radio" name="q2" value="0"> Antrenament<br>
+
+<p>3. Ce NU poate face?</p>
+<input type="radio" name="q3" value="1"> Zboară<br>
+<input type="radio" name="q3" value="0"> Se cațără<br>
+
+<p>4. Cine l-a crescut?</p>
+<input type="radio" name="q4" value="1"> Unchiul Ben și Mătușa May<br>
+<input type="radio" name="q4" value="0"> Profesor<br>
+
+<p>5. Lecția importantă?</p>
+<input type="radio" name="q5" value="1"> Responsabilitate<br>
+<input type="radio" name="q5" value="0"> Bani<br>
+
+<p>6. Unde apare?</p>
+<input type="radio" name="q6" value="1"> Marvel<br>
+<input type="radio" name="q6" value="0"> DC<br>
+
+<br>
+<button type="button" onclick="calculeaza()">Vezi scorul</button>
+
+</form>
+
+<h3 id="rezultat"></h3>
+
+</div>
+
+</div>
+
+<script>
+function calculeaza() {
+    let scor = 0;
+
+    for (let i = 1; i <= 6; i++) {
+        let rasp = document.getElementsByName("q" + i);
+        for (let r of rasp) {
+            if (r.checked) scor += parseInt(r.value);
+        }
+    }
+
+    let mesaj = "";
+    if (scor == 6) mesaj = "🔥 Perfect!";
+    else if (scor >= 4) mesaj = "👍 Foarte bine!";
+    else mesaj = "😅 Mai încearcă!";
+
+    document.getElementById("rezultat").innerHTML =
+        "Scor: " + scor + "/6<br>" + mesaj;
+}
+</script>
+
+</body>
+</html>
